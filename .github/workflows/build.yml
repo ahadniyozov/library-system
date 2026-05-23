@@ -21,8 +21,12 @@ jobs:
     - name: Install PyInstaller
       run: pip install pyinstaller
 
-    - name: Build EXE
+    - name: Find and build
       run: |
+        $mainFile = Get-ChildItem -Recurse -Filter "main.py" | Select-Object -First 1
+        $dir = $mainFile.DirectoryName
+        Write-Host "Found main.py in: $dir"
+        Set-Location $dir
         pyinstaller `
           --onefile `
           --windowed `
@@ -35,13 +39,14 @@ jobs:
           --hidden-import tkinter.simpledialog `
           --clean `
           main.py
-        copy library_data.json dist\
+        Copy-Item "library_data.json" "dist\" -Force
+      shell: pwsh
 
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
         name: LibrarySystem-Windows
         path: |
-          dist/LibrarySystem.exe
-          dist/library_data.json
+          **/dist/LibrarySystem.exe
+          **/dist/library_data.json
         retention-days: 30
