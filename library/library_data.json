@@ -1,0 +1,163 @@
+{
+  "books": {
+    "1": {
+      "id": 1,
+      "title": "Мастер и Маргарита",
+      "author": "Булгаков М.А.",
+      "genre": "Роман",
+      "deposit": 500.0,
+      "base_price": 30.0,
+      "available": false
+    },
+    "2": {
+      "id": 2,
+      "title": "1984",
+      "author": "Оруэлл Дж.",
+      "genre": "Антиутопия",
+      "deposit": 400.0,
+      "base_price": 25.0,
+      "available": true
+    },
+    "3": {
+      "id": 3,
+      "title": "Война и мир",
+      "author": "Толстой Л.Н.",
+      "genre": "Роман",
+      "deposit": 600.0,
+      "base_price": 35.0,
+      "available": true
+    },
+    "4": {
+      "id": 4,
+      "title": "Преступление и наказание",
+      "author": "Достоевский Ф.М.",
+      "genre": "Роман",
+      "deposit": 450.0,
+      "base_price": 28.0,
+      "available": false
+    },
+    "5": {
+      "id": 5,
+      "title": "Мёртвые души",
+      "author": "Гоголь Н.В.",
+      "genre": "Поэма",
+      "deposit": 380.0,
+      "base_price": 22.0,
+      "available": true
+    },
+    "6": {
+      "id": 6,
+      "title": "Евгений Онегин",
+      "author": "Пушкин А.С.",
+      "genre": "Роман в стихах",
+      "deposit": 350.0,
+      "base_price": 20.0,
+      "available": true
+    }
+  },
+  "readers": {
+    "1": {
+      "id": 1,
+      "last_name": "Иванов",
+      "first_name": "Иван",
+      "patronymic": "Иванович",
+      "address": "ул. Ленина 10",
+      "phone": "89001112233",
+      "category": "обычный"
+    },
+    "2": {
+      "id": 2,
+      "last_name": "Петрова",
+      "first_name": "Мария",
+      "patronymic": "Сергеевна",
+      "address": "пр. Мира 5",
+      "phone": "89002223344",
+      "category": "студент"
+    },
+    "3": {
+      "id": 3,
+      "last_name": "Сидоров",
+      "first_name": "Олег",
+      "patronymic": "Павлович",
+      "address": "ул. Советская 3",
+      "phone": "89003334455",
+      "category": "пенсионер"
+    },
+    "4": {
+      "id": 4,
+      "last_name": "Козлова",
+      "first_name": "Анна",
+      "patronymic": "Дмитриевна",
+      "address": "ул. Кирова 7",
+      "phone": "89004445566",
+      "category": "ветеран"
+    }
+  },
+  "rentals": {
+    "1": {
+      "id": 1,
+      "reader_id": 1,
+      "book_id": 1,
+      "issue_date": "01.03.2026",
+      "expected_return": "08.03.2026",
+      "actual_return": "08.03.2026",
+      "fine": 0.0,
+      "paid": true
+    },
+    "2": {
+      "id": 2,
+      "reader_id": 2,
+      "book_id": 2,
+      "issue_date": "05.03.2026",
+      "expected_return": "15.03.2026",
+      "actual_return": "15.03.2026",
+      "fine": 100.0,
+      "paid": true
+    },
+    "3": {
+      "id": 3,
+      "reader_id": 3,
+      "book_id": 3,
+      "issue_date": "01.03.2026",
+      "expected_return": "15.03.2026",
+      "actual_return": "19.04.2026",
+      "fine": 0.0,
+      "paid": true
+    },
+    "4": {
+      "id": 4,
+      "reader_id": 4,
+      "book_id": 4,
+      "issue_date": "25.03.2026",
+      "expected_return": "04.04.2026",
+      "actual_return": null,
+      "fine": 0.0,
+      "paid": false
+    },
+    "5": {
+      "id": 5,
+      "reader_id": 1,
+      "book_id": 5,
+      "issue_date": "15.04.2026",
+      "expected_return": "25.04.2026",
+      "actual_return": "18.04.2026",
+      "fine": 0.0,
+      "paid": true
+    },
+    "6": {
+      "id": 6,
+      "reader_id": 2,
+      "book_id": 1,
+      "issue_date": "19.04.2026",
+      "expected_return": "29.04.2026",
+      "actual_return": null,
+      "fine": 0.0,
+      "paid": false
+    }
+  },
+  "next_ids": {
+    "book": 8,
+    "reader": 5,
+    "rental": 7
+  }
+}
