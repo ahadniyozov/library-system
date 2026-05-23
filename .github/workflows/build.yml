@@ -1,0 +1,47 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install PyInstaller
+      run: pip install pyinstaller
+
+    - name: Build EXE
+      run: |
+        pyinstaller `
+          --onefile `
+          --windowed `
+          --name "LibrarySystem" `
+          --add-data "library_data.json;." `
+          --hidden-import tkinter `
+          --hidden-import tkinter.ttk `
+          --hidden-import tkinter.messagebox `
+          --hidden-import tkinter.filedialog `
+          --hidden-import tkinter.simpledialog `
+          --clean `
+          main.py
+        copy library_data.json dist\
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: LibrarySystem-Windows
+        path: |
+          dist/LibrarySystem.exe
+          dist/library_data.json
+        retention-days: 30
